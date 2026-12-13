@@ -1,9 +1,12 @@
+
 <?php
 $title = "Моя учебная страница";
-$student = "Студент";
+$student = "Ярослав Севрюков";
 $topics = array("HTML", "CSS", "PHP");
-$completed = 2;
+
+date_default_timezone_set("Europe/Moscow");
 ?>
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -16,50 +19,79 @@ $completed = 2;
     <header>
         <h1><?php echo $title; ?></h1>
         <p>Лабораторная работа по PHP</p>
+
+        <nav>
+            <ul>
+                <?php
+                $link = "#about";
+                $text = "О странице";
+                $class = "menu-item";
+                ?>
+                <?php
+                echo "<li class='$class'><a href='$link'>$text</a></li>";
+                ?>
+
+                <?php
+                $link = "#topics";
+                $text = "Темы";
+                $class = "menu-item";
+                ?>
+                <?php
+                echo "<li class='$class'><a href='$link'>$text</a></li>";
+                ?>
+
+                <?php
+                $link = "#photos";
+                $text = "Фотографии";
+                $class = "menu-item";
+                ?>
+                <?php
+                echo "<li class='$class'><a href='$link'>$text</a></li>";
+                ?>
+            </ul>
+        </nav>
     </header>
 
     <main>
-        <h2>О странице</h2>
-        <p>Эту страницу сделал <?php echo $student; ?> для изучения основ PHP.</p>
-        <p>Здесь часть HTML-кода выводится с помощью PHP.</p>
+        <h2 id="about">О странице</h2>
+        <p>Эту страницу сделал <?php echo $student; ?> для изучения PHP.</p>
+        <p>Часть HTML-кода формируется с помощью PHP.</p>
 
-        <h2>Темы, которые мы изучаем</h2>
-        <table>
-            <tr>
-                <th>№</th>
-                <th>Тема</th>
-            </tr>
+        <h2 id="topics">Темы, которые мы изучаем</h2>
+
+        <ul>
             <?php
-            $number = 1;
             foreach ($topics as $topic) {
-                echo "<tr><td>$number</td><td>$topic</td></tr>\n";
-                $number = $number + 1;
+                echo "<li>$topic</li>";
             }
             ?>
-        </table>
+        </ul>
 
         <p>Всего тем: <?php echo count($topics); ?></p>
 
-        <h2>Результат</h2>
+        <h2 id="photos">Фотографии</h2>
+
         <?php
-        if ($completed >= count($topics)) {
-            echo "<p>Все темы изучены.</p>\n";
+        $seconds = date("s");
+
+        if ($seconds % 2 == 0) {
+            $photo = "pic1.png";
         } else {
-            echo "<p></p>\n";
+            $photo = "pic2.png";
         }
+
+        echo "<img src='$photo' alt='Фотография' width='300'>";
         ?>
 
-        <?php
-        $images = array("pic1.png", "pic2.png");
-
-        foreach ($images as $image) {
-        echo "<img src='$image' alt='Картинка' width='300'>";
-        }
-?>
     </main>
 
     <footer>
         <p>Учебный сайт. Основы веб-технологий.</p>
+
+        <p>
+            Сформировано
+            <?php echo date("d.m.Y в H-i:s"); ?>
+        </p>
     </footer>
 </body>
 </html>
